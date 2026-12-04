@@ -57,8 +57,15 @@ class PackReader(Protocol):
     def elements_under(self, qualified_name_prefix: str) -> list[Element]: ...
 
 
-_GUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+# A GUID, plain or after one type-name prefix: Egeria 6.4 builds may return "<TypeName>-<uuid>". The same shape as
+# pyegeria's `is_guid_reference`, kept here rather than imported from pyegeria's internals.
+_GUID = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*-)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
 _BODY = {"forLineage": True, "forDuplicateProcessing": True}
+
+
+def _is_guid_reference(value: Any) -> bool:
+    """Is `value` a GUID rather than a name? Surrounding spaces are ignored for the decision only."""
+    return isinstance(value, str) and bool(_GUID.match(value.strip()))
 
 
 def _strings(raw: dict) -> dict:
@@ -102,7 +109,7 @@ class EgeriaPackReader:
 
     def get_subject(self, subject: str) -> Element | None:
         try:
-            if _GUID.match(subject):
+            if _is_guid_reference(subject):                # the subject is read exactly as given
                 raw = self._me.get_metadata_element_by_guid(subject, body={"class": "GetRequestBody", **_BODY})
             else:
                 body = {"class": "UniqueNameRequestBody", "name": subject, "namePropertyName": "qualifiedName", **_BODY}

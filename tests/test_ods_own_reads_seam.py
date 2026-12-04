@@ -22,4 +22,4 @@ def test_its_shape_is_slug_and_since_only():
 def test_the_file_system_reads_are_exactly_these():
     assert [n for n in ODS_READS if n.startswith("filesystem_")] == [
         "filesystem_walk_runs", "filesystem_walk_files", "filesystem_walk_not_walked", "filesystem_hash_matches",
-        "filesystem_own_reads"]
+        "filesystem_own_reads", "filesystem_delta_logs"]

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.1
+
+A patch release: no API change. Egeria 6.4 builds may return element GUIDs with a type-name prefix
+(`<TypeName>-<uuid>`, for example `FileFolder-<uuid>`).
+
+- **`EgeriaPackReader.get_subject`** reads a prefixed GUID by GUID, passing it exactly as given. It was taken for
+  a name, so a real element read as absent.
+- **`answer_scoring`** extracts a GUID with its prefix and compares GUIDs by their uuid part, so a prefixed GUID in
+  the pack and the same element cited in the answer, with or without the prefix, count as cited and not as
+  fabricated. `cited_guids`, `fabricated.guids` and `guids_in` show the form written, one per element. For plain
+  GUIDs every result is unchanged.
+
 ## 0.6.0
 
 The reader seam gains one read. A new member of a runtime-checkable Protocol widens the contract an implementation

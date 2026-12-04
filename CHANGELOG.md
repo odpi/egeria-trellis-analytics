@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+The reader seam gains one read. A new member of a runtime-checkable Protocol widens the contract an implementation
+must meet, so this is a minor release: a consumer pinned `>=0.5,<0.6` never sees it.
+
+- **`OdsRead.filesystem_delta_logs(slug, walk_run_id)`**: the Delta Lake commit logs the newest data-file profile run
+  of one walk replayed, as counts (`live`, `retired`, `outside`, `uncommitted`, `as_found`, per table and in total) and
+  the reasons a log was not read. `fs_layout_signals` uses it to count a Delta table's parts as its log holds them.
+
 ## 0.5.0
 
 The reader seam gains one read (TR-114). A new member of a runtime-checkable Protocol is a widening of the contract an

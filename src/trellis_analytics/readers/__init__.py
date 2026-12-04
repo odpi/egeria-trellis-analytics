@@ -75,6 +75,13 @@ class OdsRead(Protocol):
         None (then `surveyed_at`, the time the run was recorded, is all that is known: it may be after the files were
         read). Times only: no path, no name, no content. An unreadable store raises `OdsUnreadable`, never `[]`."""
         ...
+    def filesystem_delta_logs(self, slug: str, walk_run_id: str) -> dict | None:
+        """The Delta Lake commit logs the newest data-file profile run of the walk `walk_run_id` replayed:
+        `{"tables", "tables_read", "totals": {"live", "retired", "outside", "uncommitted", "as_found"},
+        "reasons": {reason: tables}, "per_table_kept"}`. Counts and the reasons a log was not read only: no path, no
+        name, no content. None when no profile run of that walk replayed a log (no run, a run of another walk, or a run
+        from before logs were read). An unreadable store raises `OdsUnreadable`."""
+        ...
 
 
 #: The typed reads, by name, in the Protocol's order.

@@ -52,9 +52,10 @@ class ReaderMissing(LookupError):
 
 @runtime_checkable
 class OdsRead(Protocol):
-    """The typed reads of RE's registry: each a fixed, parameterised SELECT the implementation owns. A step is handed
-    these and nothing else (RE's host narrows `inputs.ods` to them); no SQL text crosses this seam. The shapes are the
-    implementation's docstrings (RE's `OdsReader`)."""
+    """The typed reads a step may make: each a fixed, parameterised SELECT of RE's registry the implementation owns, except
+    `layout_profile_dirs`, which the host answers from its own settings. A step is handed these and nothing else (RE's
+    host narrows `inputs.ods` to them); no SQL text crosses this seam. The shapes are the implementation's docstrings
+    (RE's `OdsReader`)."""
 
     def commit_proofs(self, slug: str) -> list[dict]: ...
     def catalogue_scope_events(self, slug: str) -> list[dict]: ...
@@ -81,6 +82,12 @@ class OdsRead(Protocol):
         "reasons": {reason: tables}, "per_table_kept"}`. Counts and the reasons a log was not read only: no path, no
         name, no content. None when no profile run of that walk replayed a log (no run, a run of another walk, or a run
         from before logs were read). An unreadable store raises `OdsUnreadable`."""
+        ...
+    def layout_profile_dirs(self) -> list[str]:
+        """The folders of the host's own layout profiles, for a step that runs layout profiles (fs_layout_conformance):
+        paths as strings, `[]` when the host has none. Not a registry read: the host answers it from its own settings
+        (Resource Explorer: `layout.profiles_dir` in its config), so a step reads no environment for it. Paths only:
+        nothing is read from the folders here; the step loads profiles from them by id."""
         ...
 
 

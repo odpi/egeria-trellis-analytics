@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0
+
+The reader seam gains one read. A new member of a runtime-checkable Protocol widens the contract an implementation
+must meet, so this is a minor release: a consumer pinned `>=0.6,<0.7` never sees it.
+
+- **`OdsRead.layout_profile_dirs()`**: the folders of the host's own layout profiles, `[]` when it has none. It is the
+  one read on the seam that is not a registry read: the host answers it from its own settings (Resource Explorer's
+  `layout.profiles_dir`), so the `fs_layout_conformance` step can run a profile the owner keeps in that folder without
+  reading the environment itself.
+
 ## 0.6.1
 
 A patch release: no API change. Egeria 6.4 builds may return element GUIDs with a type-name prefix

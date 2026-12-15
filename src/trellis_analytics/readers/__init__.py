@@ -89,6 +89,15 @@ class OdsRead(Protocol):
         (Resource Explorer: `layout.profiles_dir` in its config), so a step reads no environment for it. Paths only:
         nothing is read from the folders here; the step loads profiles from them by id."""
         ...
+    def filesystem_mount(self, slug: str, run_id: str = "") -> dict:
+        """What kind of mount a file system's walk read, for a step whose values a network mount can fake (access times,
+        owners and modes): `{"kind", "family", "fstype", "source", "seen_at"}`. `kind` is "network" (with `family`:
+        "SMB", "NFS", ...), "local", "unknown" (a type that is neither) or "not_recorded". `source` says where it comes
+        from, most trusted first: "walk" (the walk run `run_id`'s own record), "file_system" (the file system's stored
+        mount, `seen_at` when it was seen: a step says "as of"), or "registration" (declared by a person, not detected).
+        Names only: never a server, share or path. "not_recorded" is said by the step with the values, never taken as
+        local. An unreadable store raises `OdsUnreadable`."""
+        ...
 
 
 #: The typed reads, by name, in the Protocol's order.

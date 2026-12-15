@@ -9,9 +9,9 @@ import inspect
 from trellis_analytics.readers import ODS_READS, OdsRead
 
 
-def test_the_layout_profile_dirs_read_is_on_the_seam_and_last():
+def test_the_layout_profile_dirs_read_is_on_the_seam_after_the_delta_logs():
     assert "layout_profile_dirs" in ODS_READS
-    assert ODS_READS[-1] == "layout_profile_dirs"
+    assert ODS_READS.index("layout_profile_dirs") == ODS_READS.index("filesystem_delta_logs") + 1
 
 
 def test_it_takes_no_arguments_and_names_a_list_of_strings():

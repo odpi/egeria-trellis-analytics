@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0
+
+The reader seam gains one read. A new member of a runtime-checkable Protocol widens the contract an implementation
+must meet, so this is a minor release: a consumer pinned `>=0.7,<0.8` never sees it.
+
+- **`OdsRead.filesystem_mount(slug, run_id="")`**: what kind of mount a file system's walk read (network with its
+  family, local, unknown, or not recorded) and where that fact comes from (the walk's own record, the file system's
+  stored mount as of when it was seen, or a person's declaration). Names only: never a server, share or path. Steps
+  whose values a network mount fakes (access times on `fs_activity`, owners and modes on `fs_permissions`) use it to
+  say "not measured on an SMB mount: <why>" instead of counting the mount's values as the files'.
+
 ## 0.7.0
 
 The reader seam gains one read. A new member of a runtime-checkable Protocol widens the contract an implementation

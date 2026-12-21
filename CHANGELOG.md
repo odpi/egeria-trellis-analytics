@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0
+
+The reader seam gains one read. A new member of a runtime-checkable Protocol widens the contract an implementation
+must meet, so this is a minor release: a consumer pinned `>=0.8,<0.9` never sees it.
+
+- **`OdsRead.open_data_facts(slug)`**: what the host holds about one open dataset: the publisher's stated facts (its
+  period, place, cadence and licence), the newest profile with each column's scope facts, and the stored result of each
+  open data analysis that has run on it. Facts only, never the data's rows, and no portal call. It lets a step about
+  open data run on one dataset or on a list of them from what is already stored.
+
 ## 0.8.0
 
 The reader seam gains one read. A new member of a runtime-checkable Protocol widens the contract an implementation

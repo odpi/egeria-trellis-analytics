@@ -11,7 +11,7 @@ from trellis_analytics.readers import ODS_READS, OdsRead
 
 def test_the_mount_read_is_on_the_seam_and_last():
     assert "filesystem_mount" in ODS_READS
-    assert ODS_READS[-1] == "filesystem_mount"
+    assert ODS_READS[ODS_READS.index("filesystem_mount") + 1:] == ("open_data_facts",)
 
 
 def test_it_takes_the_slug_and_an_optional_walk_run_and_names_a_dict():

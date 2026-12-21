@@ -98,6 +98,23 @@ class OdsRead(Protocol):
         Names only: never a server, share or path. "not_recorded" is said by the step with the values, never taken as
         local. An unreadable store raises `OdsUnreadable`."""
         ...
+    def open_data_facts(self, slug: str) -> dict:
+        """What the host holds about one open dataset, for a step about open data: the facts only, never the data's rows.
+        `{"found", "record", "profile", "results"}`:
+
+        * `found`: False when the host holds no dataset `slug` (then the other keys are absent);
+        * `record`: the publisher's stated facts as the host normalised them: `{"title", "publisher", "licence_id",
+          "licence", "modified", "stated": {"period", "places", "cadence"}, "retrieved_at"}`, each "not reported" when
+          the publisher states nothing for it;
+        * `profile`: the newest profile run, `{"ran_at", "distributions": [...]}`, or None when none has run. Each
+          distribution names its `state` and `words`, and a profiled one carries `rows`, `sample_ratio` and
+          `scope_facts`: per date, latitude, longitude or place-code column, small facts (the earliest and latest date,
+          the grain, the gaps, placeholder dates counted, coordinate limits, distinct codes), never rows;
+        * `results`: the stored result of each open data analysis that has run on it, by analysis id:
+          `{"state", "summary", "measured_at", "measures"}` (the licence, cadence and scope checks among them).
+
+        Read from what the host already stored: no portal call. An unreadable store raises `OdsUnreadable`."""
+        ...
 
 
 #: The typed reads, by name, in the Protocol's order.
